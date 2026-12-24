@@ -8,6 +8,7 @@
   <meta property="og:title" content="AAS — Agency Accurate Solution" />
   <meta property="og:description" content="Lisensi, implementasi, pelatihan, dan migrasi data Accurate untuk bisnis Anda." />
   <meta property="og:url" content="https://bowreddots-pixel.github.io/AgencyAccurateSolution/" />
+  <meta property="og:image" content="https://images.pexels.com/photos/37583562/pexels-photo-37583562.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dc2626'/%3E%3Ctext x='16' y='21' font-size='12' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EAAS%3C/text%3E%3C/svg%3E" />
   <title>AAS — Agency Accurate Solution | Your Business Partner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,35 +126,6 @@
     .sec-head h2 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
     .sec-head p { color: var(--muted); }
 
-    .showcase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .showcase-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 22px;
-      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
-    }
-    .showcase-media { position: relative; aspect-ratio: 16 / 10; background: var(--red-soft); overflow: hidden; }
-    .showcase-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .overlay-tag {
-      position: absolute; left: 14px; bottom: 14px;
-      background: rgba(255,255,255,0.95); border: 1px solid var(--border);
-      border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 700; box-shadow: var(--shadow-sm);
-    }
-    .showcase-body { padding: 22px; }
-    .showcase-body h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-    .showcase-body p { font-size: 14px; color: var(--muted); }
-
-    .red-cta-box {
-      background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
-      color: #fff; border-radius: 26px; padding: 36px 28px;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;
-      box-shadow: var(--shadow-red);
-    }
-    .perk-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .perk-pill {
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    }
-    .cta-stack { display: grid; gap: 10px; }
-
     .finder-box { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 26px; box-shadow: var(--shadow-sm); }
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px; }
     .tab-btn {
@@ -168,7 +140,8 @@
     .finder-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .chip { background: #fff; border: 1px solid var(--red-border); color: var(--red-deep); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
 
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .services-grid { display: flex; flex-wrap: wrap; gap: 18px; }
+    .services-grid > * { flex: 1 1 300px; }
     .srv-card {
       background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px;
       box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
@@ -242,32 +215,35 @@
     td:last-child, th:last-child { text-align: right; }
     .chart { width: 100%; display: block; margin-top: 8px; }
 
-    .cta-photo { position: relative; }
-    .badge { position: absolute; background: rgba(255,255,255,0.95); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; box-shadow: var(--shadow-md); }
-    .badge::before { content: "✓ "; color: #16a34a; }
-
     .hero { position: relative; overflow: hidden; background: linear-gradient(#fff5f6, #fff); }
     .hero .container { position: relative; }
     .hero-grid-bg { position: absolute; left: -50%; right: -50%; bottom: 0; height: 75%; transform: perspective(500px) rotateX(55deg); transform-origin: bottom; background-image: linear-gradient(to right, rgba(220,38,38,0.09) 1px, transparent 1px), linear-gradient(to bottom, rgba(220,38,38,0.09) 1px, transparent 1px); background-size: 56px 56px; }
     .hero .photo { aspect-ratio: 1; }
     .hero .card-float { margin-left: -12px; }
-    .hub { background: #fff1f4; }
-    .hub-map { position: relative; max-width: 620px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px 90px; }
-    .hub-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .node { position: relative; background: #fff; border-radius: 18px; padding: 18px 12px; text-align: center; box-shadow: var(--shadow-md); font-size: 13px; font-weight: 800; }
-    .node i { display: block; font-style: normal; font-size: 34px; }
-    .core { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--red), var(--red-deep)); color: #fff; font-weight: 800; font-size: 22px; box-shadow: 0 0 0 10px #fecaca; z-index: 2; }
-
     @media (max-width: 860px) {
       .hero .btn { width: 100%; padding: 16px; }
       .hero .card-float { margin-left: 0; }
-      .hero-grid, .showcase-grid, .red-cta-box, .finder-result, .contact-grid, .row-2 { grid-template-columns: 1fr; }
+      .hero-grid, .finder-result, .contact-grid, .row-2 { grid-template-columns: 1fr; }
       .split { grid-template-columns: 1fr; }
       .menu-btn { display: block; flex-shrink: 0; }
       .nav-links { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; background: #fff; padding: 16px 22px; border-bottom: 1px solid var(--border); }
       .nav-links.open { display: flex; }
       .brand-title { font-size: 13.5px; }
+      .wa-float { right: 12px; bottom: 12px; padding: 9px 13px; font-size: 12px; }
+      footer { padding-bottom: 72px; }
     }
+    .pain-grid > * { flex-basis: 220px; }
+    .pain { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; color: var(--text); font-size: 15px; }
+    .pain:hover { border-color: var(--red); }
+    .pain i { font-style: normal; font-size: 28px; }
+    .pain span { margin-top: auto; color: var(--red); font-size: 13px; }
+    .srv-card .fit { font-size: 13px; }
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; counter-reset: s; }
+    .steps li { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px; counter-increment: s; }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; margin-bottom: 12px; }
+    .steps h3 { font-size: 16px; margin-bottom: 4px; }
+    .steps p { font-size: 14px; color: var(--muted); }
+    .faq-item.open .faq-a { max-height: 320px; }
   </style>
 </head>
 <body>
@@ -283,9 +259,9 @@
       </a>
       <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
       <nav class="nav-links">
-        <a href="#alur">Alur Kerja</a>
-        <a href="#cek-kebutuhan">Kebutuhan</a>
         <a href="#layanan">Layanan</a>
+        <a href="#cek-kebutuhan">Rekomendasi</a>
+        <a href="#cara-kerja">Cara Kerja</a>
         <a href="#faq">FAQ</a>
         <a href="#konsultasi" class="btn btn-primary">Konsultasi</a>
       </nav>
@@ -298,13 +274,11 @@
       <div class="container hero-grid">
         <div>
           <div class="pill">Implementasi, Course &amp; Lisensi Accurate</div>
-          <h1>Bisnis Lebih Mudah, <span>Laporan Lebih Akurat</span>.</h1>
-          <p class="hero-desc">
-            Dari pencatatan penjualan, stok multi-gudang, migrasi data, sampai pelatihan tim—semua didampingi supaya laporan keuangan siap dipakai ambil keputusan.
-          </p>
+          <h1>Stok Cocok, Piutang Terpantau, <span>Laporan Siap Dibaca</span>.</h1>
+          <p class="hero-desc">AAS membantu usaha Anda memakai Accurate dengan benar: pilih lisensi, setting awal, pindahkan data lama, dan latih tim sampai bisa dipakai sehari-hari.</p>
           <div class="hero-cta">
-            <a href="#konsultasi" class="btn btn-primary">Diskusi Kebutuhan</a>
-            <a href="#cek-kebutuhan" class="btn btn-outline">Cek Kebutuhan Usaha</a>
+            <a href="#konsultasi" class="btn btn-primary">Konsultasikan Usaha Saya</a>
+            <a href="#layanan" class="btn btn-outline">Lihat Layanan</a>
           </div>
         </div>
 
@@ -338,24 +312,33 @@
         </div>
       </div>
     </div>
-    <section class="hub">
+    <section id="masalah">
       <div class="container">
-        <div class="sec-head">
-          <span class="sec-eyebrow">Satu Sistem Terintegrasi</span>
-          <h2>Semua Kebutuhan Bisnis Saling Terhubung</h2>
-          <p>Penjualan, stok, keuangan, dan laporan dalam satu alur bersama Accurate.</p>
-        </div>
-        <div class="hub-map">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 20L50 50L80 20M20 80L50 50L80 80" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></svg>
-          <div class="node"><i>🧾</i>Penjualan</div>
-          <div class="node"><i>📦</i>Stok &amp; Gudang</div>
-          <div class="node"><i>💰</i>Kas &amp; Bank</div>
-          <div class="node"><i>📊</i>Laporan Keuangan</div>
-          <div class="core">AAS</div>
+        <div class="sec-head"><span class="sec-eyebrow">Kendala Umum</span><h2>Ada yang Terasa Familiar?</h2><p>Pilih satu, form konsultasi akan terisi otomatis.</p></div>
+        <div class="services-grid pain-grid">
+          <button type="button" class="pain srv-link" data-pick="Implementasi Software" data-note="Kendala: stok sering tidak cocok."><i aria-hidden="true">📦</i><strong>Stok di catatan beda dengan di gudang</strong><span>Bahas ini →</span></button>
+          <button type="button" class="pain srv-link" data-pick="Konsultasi & Support" data-note="Kendala: piutang sulit dipantau."><i aria-hidden="true">🧾</i><strong>Piutang jatuh tempo baru ketahuan belakangan</strong><span>Bahas ini →</span></button>
+          <button type="button" class="pain srv-link" data-pick="Migrasi Data Perusahaan" data-note="Kendala: laporan telat, masih dibuat di Excel."><i aria-hidden="true">⏳</i><strong>Laporan keuangan selalu telat atau masih dirakit di Excel</strong><span>Bahas ini →</span></button>
+          <button type="button" class="pain srv-link" data-pick="Pelatihan / Course Accurate" data-note="Kendala: tim belum lancar memakai software."><i aria-hidden="true">🧑‍💻</i><strong>Sudah punya software, tapi tim belum lancar memakainya</strong><span>Bahas ini →</span></button>
         </div>
       </div>
     </section>
 
+    <section id="layanan">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-eyebrow">Solusi Lengkap</span>
+          <h2>Layanan Utama AAS</h2>
+        </div>
+        <div class="services-grid">
+          <article class="srv-card"><div><div class="srv-icon">01</div><h3>Penjualan Software Accurate</h3><p>Pengadaan lisensi resmi sesuai jumlah user dan kebutuhan modul.</p><p class="fit"><b>Cocok kalau:</b> belum yakin paket dan jumlah user yang pas.</p></div><button class="srv-link" data-pick="Penjualan Software Accurate">Tanya Penawaran →</button></article>
+          <article class="srv-card"><div><div class="srv-icon">02</div><h3>Course / Pelatihan Accurate</h3><p>Pelatihan terstruktur dengan studi kasus transaksi harian.</p><p class="fit"><b>Cocok kalau:</b> admin baru, atau tim masih sering salah input.</p></div><button class="srv-link" data-pick="Pelatihan / Course Accurate">Jadwalkan Course →</button></article>
+          <article class="srv-card"><div><div class="srv-icon">03</div><h3>Implementasi Software</h3><p>Setting COA, pajak, gudang, dan alur approval sesuai SOP.</p><p class="fit"><b>Cocok kalau:</b> mulai pakai Accurate, atau setting lama berantakan.</p></div><button class="srv-link" data-pick="Implementasi Software">Konsultasi Setup →</button></article>
+          <article class="srv-card"><div><div class="srv-icon">04</div><h3>Migrasi Data Perusahaan</h3><p>Pemindahan saldo awal, piutang, utang, dan stok secara rapi.</p><p class="fit"><b>Cocok kalau:</b> data masih di Excel atau sistem lama.</p></div><button class="srv-link" data-pick="Migrasi Data Perusahaan">Cek Kesiapan Data →</button></article>
+          <article class="srv-card"><div><div class="srv-icon">05</div><h3>Konsultasi &amp; Support</h3><p>Pendampingan harian, koreksi jurnal, dan evaluasi bulanan.</p><p class="fit"><b>Cocok kalau:</b> sudah jalan, tapi butuh teman cek dan tanya.</p></div><button class="srv-link" data-pick="Konsultasi & Support">Hubungi Support →</button></article>
+        </div>
+      </div>
+    </section>
     <section id="alur">
       <div class="container">
         <div class="sec-head">
@@ -409,26 +392,6 @@
           </div>
         </div>
 
-        <div class="red-cta-box">
-          <div>
-            <h3 style="font-size: 26px; font-weight: 800; margin-bottom: 8px;">Mulai Rapikan Pembukuan Bareng AAS</h3>
-            <p style="opacity: 0.92; font-size: 14.5px;">Konsultasikan jumlah user, jenis usaha, dan kondisi data lama Anda sebelum menentukan paket.</p>
-          </div>
-          <div>
-            <div class="cta-photo" style="margin-bottom:14px;">
-              <div class="photo ratio-43" data-label="Konsultasi">
-                <img src="https://images.pexels.com/photos/37583497/pexels-photo-37583497.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" style="object-position:50% 30%" alt="Konsultan mendampingi klien" onerror="this.remove()" />
-              </div>
-              <span class="badge" style="top:12px;right:10px;">Audit Kebutuhan Awal</span>
-              <span class="badge" style="top:46%;left:10px;">Materi Praktis</span>
-              <span class="badge" style="bottom:12px;right:10px;">Pendampingan Lanjutan</span>
-            </div>
-            <div class="cta-stack">
-              <a href="#konsultasi" class="btn btn-white">Minta Penawaran</a>
-              <a href="https://wa.me/6282210325985?text=Halo%20AAS%20Agency%20Accurate%20Solution,%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer" class="btn btn-ghost-white">Chat WhatsApp</a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
     <section id="cek-kebutuhan">
@@ -461,33 +424,33 @@
         </div>
       </div>
     </section>
-    <section id="layanan">
+    <section id="cara-kerja">
       <div class="container">
-        <div class="sec-head">
-          <span class="sec-eyebrow">Solusi Lengkap</span>
-          <h2>Layanan Utama AAS</h2>
-        </div>
-        <div class="services-grid">
-          <article class="srv-card"><div><div class="srv-icon">01</div><h3>Penjualan Software Accurate</h3><p>Pengadaan lisensi resmi sesuai jumlah user dan kebutuhan modul.</p></div><button class="srv-link" data-pick="Penjualan Software Accurate">Tanya Penawaran →</button></article>
-          <article class="srv-card"><div><div class="srv-icon">02</div><h3>Course / Pelatihan Accurate</h3><p>Pelatihan terstruktur dengan studi kasus transaksi harian.</p></div><button class="srv-link" data-pick="Pelatihan / Course Accurate">Jadwalkan Course →</button></article>
-          <article class="srv-card"><div><div class="srv-icon">03</div><h3>Implementasi Software</h3><p>Setting COA, pajak, gudang, dan alur approval sesuai SOP.</p></div><button class="srv-link" data-pick="Implementasi Software">Konsultasi Setup →</button></article>
-          <article class="srv-card"><div><div class="srv-icon">04</div><h3>Migrasi Data Perusahaan</h3><p>Pemindahan saldo awal, piutang, utang, dan stok secara rapi.</p></div><button class="srv-link" data-pick="Migrasi Data Perusahaan">Cek Kesiapan Data →</button></article>
-          <article class="srv-card"><div><div class="srv-icon">05</div><h3>Konsultasi &amp; Support</h3><p>Pendampingan harian, koreksi jurnal, dan evaluasi bulanan.</p></div><button class="srv-link" data-pick="Konsultasi & Support">Hubungi Support →</button></article>
-        </div>
+        <div class="sec-head"><span class="sec-eyebrow">Cara Kerja</span><h2>Setelah Anda Menghubungi Kami</h2></div>
+        <ol class="steps">
+          <li><h3>Ceritakan kondisi usaha</h3><p>Jenis usaha, jumlah user, dan cara pencatatan saat ini.</p></li>
+          <li><h3>Terima usulan</h3><p>Lingkup pekerjaan, jadwal, dan biaya dibahas sebelum mulai.</p></li>
+          <li><h3>Setting dan pelatihan</h3><p>Data awal disiapkan, sistem diatur, tim berlatih dengan transaksi sendiri.</p></li>
+          <li><h3>Mulai dipakai</h3><p>Saldo awal dicek, lalu kebutuhan pendampingan disepakati.</p></li>
+        </ol>
       </div>
     </section>
     <section id="faq">
       <div class="container">
         <div class="sec-head"><span class="sec-eyebrow">FAQ</span><h2>Pertanyaan Umum</h2></div>
         <div class="faq-wrap">
-          <div class="faq-item open"><button class="faq-q" type="button">Apakah tim tanpa latar belakang akuntansi bisa ikut course? <span>+</span></button><div class="faq-a">Bisa. Alur belajarnya mengikuti transaksi nyata (jual, beli, stok, kas/bank) agar cepat dipraktikkan.</div></div>
-          <div class="faq-item"><button class="faq-q" type="button">Berapa lama proses migrasi dan setup awal? <span>+</span></button><div class="faq-a">Tergantung kerapian data awal dan jumlah SKU/cabang; dihitung setelah diskusi singkat.</div></div>
+          <div class="faq-item open"><button class="faq-q" type="button" aria-expanded="true">Apakah tim tanpa latar belakang akuntansi bisa ikut course? <span>+</span></button><div class="faq-a">Bisa. Alur belajarnya mengikuti transaksi nyata (jual, beli, stok, kas/bank) agar cepat dipraktikkan.</div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Berapa lama proses migrasi dan setup awal? <span>+</span></button><div class="faq-a">Tergantung kerapian data awal dan jumlah SKU/cabang; dihitung setelah diskusi singkat.</div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Berapa biayanya? <span>+</span></button><div class="faq-a">Tergantung paket lisensi, jumlah user, dan lingkup pekerjaan (setting, migrasi, pelatihan). Sampaikan kondisi usaha Anda agar kami bisa menyusun penawaran.</div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Apa yang perlu disiapkan sebelum konsultasi? <span>+</span></button><div class="faq-a">Cukup jenis usaha, perkiraan jumlah user, jumlah gudang atau cabang, dan cara pencatatan sekarang. Contoh laporan atau file Excel akan membantu.</div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Data di Excel saya berantakan. Masih bisa dipindahkan? <span>+</span></button><div class="faq-a">Kondisi data perlu dicek dulu. Dari situ ditentukan mana yang dirapikan, mana yang dipindahkan, dan mulai periode kapan.</div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Saya sudah punya Accurate. Bisa minta pelatihan atau setting saja? <span>+</span></button><div class="faq-a">Bisa. Pilih layanan yang dibutuhkan di form, tidak harus membeli lisensi baru.</div></div>
         </div>
       </div>
     </section>
     <section id="konsultasi">
       <div class="container">
-        <div class="sec-head"><span class="sec-eyebrow">Mulai Sekarang</span><h2>Formulir Konsultasi</h2></div>
+        <div class="sec-head"><span class="sec-eyebrow">Mulai Sekarang</span><h2>Ceritakan Kebutuhan Anda</h2><p>Isi singkat saja. Pesan terbuka di WhatsApp atau email dan masih bisa diubah sebelum dikirim.</p></div>
         <div class="contact-grid">
           <div class="form-card">
             <form id="consultForm">
@@ -505,11 +468,14 @@
                   <option value="Konsultasi & Support">Konsultasi &amp; Support</option>
                 </select>
               </div>
-              <div><label for="notes">Catatan</label><textarea id="notes" rows="3"></textarea></div>
+              <div class="row-2">
+                <div><label for="current">Pencatatan Saat Ini</label><select id="current"><option>Belum dipilih</option><option>Manual / buku</option><option>Excel</option><option>Accurate</option><option>Software lain</option></select></div>
+                <div><label for="users">Jumlah User</label><select id="users"><option>Belum tahu</option><option>1</option><option>2–5</option><option>Lebih dari 5</option></select></div>
+              </div>
+              <div><label for="notes">Kendala atau Catatan (opsional)</label><textarea id="notes" rows="3"></textarea></div>
               <div class="btn-group">
-                <button type="button" id="sendWa" class="btn btn-primary">Kirim ke WhatsApp</button>
+                <button type="submit" id="sendWa" class="btn btn-primary">Kirim ke WhatsApp</button>
                 <button type="button" id="sendEmail" class="btn btn-outline">Kirim ke Email</button>
-                <button type="button" id="copyMsg" class="btn btn-outline">Salin Teks</button>
               </div>
               <div id="previewBox" class="preview"></div>
             </form>
@@ -518,7 +484,7 @@
             <div><h3 style="font-size:21px;font-weight:800;">AAS Agency Accurate Solution</h3><p style="opacity:0.9;margin-top:6px;">Your Business Partner</p></div>
             <div>
               <div class="side-item"><small>WhatsApp</small><strong>0822 1032 5985</strong></div>
-              <div class="side-item"><small>Email</small><strong>Agencyaccuratesolution@gmail.com</strong></div>
+              <div class="side-item"><small>Email</small><strong>Agencyaccuratesolution<wbr>@gmail.com</strong></div>
             </div>
           </aside>
         </div>
@@ -569,8 +535,8 @@
       document.getElementById("konsultasi").scrollIntoView({ behavior: "smooth" });
     }
     document.getElementById("applyRecBtn").addEventListener("click", () => goForm(currentPreset.service, currentPreset.note));
-    document.querySelectorAll(".srv-link").forEach(b => b.addEventListener("click", () => goForm(b.dataset.pick)));
-    document.querySelectorAll(".faq-q").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+    document.querySelectorAll(".srv-link").forEach(b => b.addEventListener("click", () => goForm(b.dataset.pick, b.dataset.note)));
+    document.querySelectorAll(".faq-q").forEach(b => b.addEventListener("click", () => b.setAttribute("aria-expanded", b.parentElement.classList.toggle("open"))));
 
     function buildPayload() {
       const form = document.getElementById("consultForm");
@@ -579,27 +545,21 @@
       const service = document.getElementById("service").value;
       const notes = document.getElementById("notes").value.trim() || "-";
       if (!businessName || !contactName) { form.reportValidity(); return null; }
-      const message = `Halo AAS Agency Accurate Solution, saya ingin konsultasi:\nUsaha: ${businessName}\nNama: ${contactName}\nLayanan: ${service}\nCatatan: ${notes}`;
+      const message = `Halo AAS Agency Accurate Solution, saya ingin konsultasi:\nUsaha: ${businessName}\nNama: ${contactName}\nLayanan: ${service}\nPencatatan saat ini: ${document.getElementById("current").value}\nJumlah user: ${document.getElementById("users").value}\nCatatan: ${notes}`;
       const preview = document.getElementById("previewBox");
       preview.textContent = message;
       preview.style.display = "block";
       return { businessName, service, message };
     }
 
-    document.getElementById("sendWa").addEventListener("click", () => {
+    document.getElementById("consultForm").addEventListener("submit", (e) => {
+      e.preventDefault();
       const p = buildPayload(); if (!p) return;
       window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(p.message)}`, "_blank", "noopener,noreferrer");
     });
     document.getElementById("sendEmail").addEventListener("click", () => {
       const p = buildPayload(); if (!p) return;
       window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent("Konsultasi Accurate - " + p.businessName)}&body=${encodeURIComponent(p.message)}`;
-    });
-    document.getElementById("copyMsg").addEventListener("click", async () => {
-      const p = buildPayload(); if (!p) return;
-      await navigator.clipboard.writeText(p.message);
-      const btn = document.getElementById("copyMsg");
-      btn.textContent = "Tersalin ✓";
-      setTimeout(() => (btn.textContent = "Salin Teks"), 2000);
     });
   </script>
 </body>
