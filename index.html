@@ -13,13 +13,12 @@
       --red-deep: #991b1b;
       --red-soft: #fef2f2;
       --red-border: #fecaca;
-      --white: #ffffff;
       --bg: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 14px 30px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 16px 36px rgba(15, 23, 42, 0.1);
       --shadow-red: 0 12px 24px rgba(220, 38, 38, 0.22);
     }
 
@@ -27,7 +26,11 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+      background-size: 32px 32px;
       color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
@@ -38,272 +41,178 @@
     /* Navbar */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      border-bottom: 1px solid var(--border);
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 0; gap: 16px;
-    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
     .brand-logo {
       width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
-      color: #fff; font-weight: 800; font-size: 14px; letter-spacing: -0.03em;
-      display: grid; place-items: center;
-      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
-      position: relative; overflow: hidden;
+      color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center;
+      position: relative; overflow: hidden; box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
     }
-    .brand-logo::after {
-      content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
-      background: #fff;
-    }
-    .brand-title { font-weight: 800; font-size: 16px; line-height: 1.2; display: block; }
-    .brand-sub { font-size: 11px; font-weight: 600; color: var(--red); letter-spacing: 0.03em; text-transform: uppercase; }
+    .brand-logo::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 5px; background: #fff; }
+    .brand-title { font-weight: 800; font-size: 15.5px; line-height: 1.2; display: block; }
+    .brand-sub { font-size: 11px; font-weight: 700; color: var(--red); letter-spacing: 0.04em; text-transform: uppercase; }
 
-    .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links a:not(.btn) {
-      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
-      transition: color 0.2s;
-    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a:not(.btn) { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
     .nav-links a:not(.btn):hover { color: var(--red); }
 
-    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
-      text-decoration: none; border: 1px solid transparent; cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: 0.2s;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
-      color: #fff; box-shadow: var(--shadow-red);
-    }
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); }
-    .btn-outline {
-      background: #fff; color: var(--text); border-color: var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-    .btn-outline:hover { border-color: var(--red); color: var(--red); transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--red), var(--red-deep)); color: #fff; box-shadow: var(--shadow-red); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); box-shadow: var(--shadow-sm); }
+    .btn-outline:hover { border-color: var(--red); color: var(--red); }
+    .btn-white { background: #fff; color: var(--red-deep); font-weight: 800; }
+    .btn-ghost-white { background: transparent; color: #fff; border-color: rgba(255,255,255,0.55); }
 
-    /* Hero Section */
-    .hero {
-      position: relative;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(220, 38, 38, 0.09), transparent 45%),
-        radial-gradient(circle at 10% 80%, rgba(220, 38, 38, 0.06), transparent 40%),
-        linear-gradient(180deg, #fff 0%, var(--bg) 100%);
-      padding: 72px 0 64px;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
-    }
+    /* Hero + Floating PnL Card */
+    .hero { padding: 64px 0 48px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
     .pill {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--red-soft); color: var(--red);
-      border: 1px solid var(--red-border);
-      padding: 6px 14px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; margin-bottom: 18px;
+      background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border);
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 16px;
     }
-    .pill-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--red);
-      animation: pulse 1.8s infinite;
+    h1 { font-size: clamp(32px, 4.4vw, 46px); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 16px; }
+    h1 span { color: var(--red); }
+    .hero-desc { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .visual-stage { position: relative; padding-bottom: 42px; }
+    .photo-frame {
+      border-radius: 22px; overflow: hidden; border: 1px solid var(--border);
+      background: #fff; box-shadow: var(--shadow-md); aspect-ratio: 4 / 3;
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.3); }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .float-pnl {
+      position: relative; margin: -56px auto 0; width: min(94%, 420px);
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 18px; box-shadow: var(--shadow-md); z-index: 2;
+    }
+    .pnl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12.5px; font-weight: 800; }
+    .pnl-badge { background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+    .pnl-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 5px 0; border-top: 1px dashed var(--border); }
+    .pnl-row span { color: var(--muted); }
+    .pnl-row strong.profit { color: var(--red-deep); font-size: 14px; }
+
+    /* Trust Strip ala referensi */
+    .trust-banner {
+      background: rgba(255,255,255,0.92); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 28px 0; text-align: center;
+    }
+    .trust-banner p { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+    .logo-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .client-chip {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 18px; font-weight: 800; font-size: 13px; color: var(--muted); letter-spacing: 0.03em;
     }
 
-    h1 {
-      font-size: clamp(32px, 4.5vw, 48px);
-      font-weight: 800; line-height: 1.12; letter-spacing: -0.03em;
-      margin-bottom: 18px;
-    }
-    h1 span {
-      background: linear-gradient(135deg, var(--red), var(--red-deep));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero-desc { color: var(--muted); font-size: 16.5px; margin-bottom: 28px; max-width: 580px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    /* Visual Editorial Showcase (2 kartu ala screenshot 2 & 4) */
+    section { padding: 68px 0; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 38px; }
+    .sec-eyebrow { font-size: 12px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
+    .sec-head h2 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); }
 
-    .trust-strip {
-      display: flex; flex-wrap: wrap; gap: 20px; padding-top: 20px;
-      border-top: 1px dashed var(--border); font-size: 13px; color: var(--muted); font-weight: 600;
+    .showcase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .showcase-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 22px;
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
     }
-    .trust-strip span { display: inline-flex; align-items: center; gap: 6px; }
-    .check { color: var(--red); font-weight: 800; }
+    .showcase-media { position: relative; aspect-ratio: 16 / 10; background: var(--red-soft); overflow: hidden; }
+    .showcase-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .overlay-tag {
+      position: absolute; left: 14px; bottom: 14px;
+      background: rgba(255,255,255,0.95); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 700; box-shadow: var(--shadow-sm);
+    }
+    .showcase-body { padding: 22px; }
+    .showcase-body h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .showcase-body p { font-size: 14px; color: var(--muted); }
 
-    /* Interactive Dashboard Mockup Card */
-    .mockup-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 20px;
-      padding: 22px; box-shadow: var(--shadow-md);
-      position: relative;
-    }
-    .mockup-top {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
-    }
-    .dots { display: flex; gap: 6px; }
-    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; background: #e2e8f0; }
-    .dots i:first-child { background: var(--red); }
-    .mockup-tag { font-size: 11px; font-weight: 700; color: var(--red); background: var(--red-soft); padding: 3px 10px; border-radius: 999px; }
-
-    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-    .stat-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
-    }
-    .stat-box small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
-    .stat-box strong { font-size: 18px; font-weight: 800; color: var(--text); }
-    .stat-box .up { font-size: 11px; color: #16a34a; font-weight: 700; }
-
-    .bars { display: grid; gap: 10px; }
-    .bar-item label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
-    .bar-track { height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--red), #f87171); transition: width 0.8s ease; }
-
-    /* Sections */
-    section { padding: 72px 0; }
-    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
-    .sec-eyebrow { font-size: 12px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; display: block; }
-    .sec-head h2 { font-size: clamp(24px, 3.5vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .sec-head p { color: var(--muted); font-size: 15.5px; }
-
-    /* Interactive Business Finder */
-    .finder-box {
-      background: #fff; border: 1px solid var(--border); border-radius: 20px;
-      padding: 28px; box-shadow: var(--shadow-sm);
-    }
-    .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 24px; }
-    .tab-btn {
-      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--muted); font-weight: 700; font-size: 13.5px;
-      cursor: pointer; transition: 0.2s;
-    }
-    .tab-btn.active {
-      background: var(--red); color: #fff; border-color: var(--red);
-      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
-    }
-    .finder-result {
-      display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 20px; align-items: center;
-      background: var(--red-soft); border: 1px solid var(--red-border);
-      border-radius: 16px; padding: 22px;
-    }
-    .finder-result h3 { font-size: 19px; font-weight: 800; color: var(--red-deep); margin-bottom: 6px; }
-    .finder-result p { font-size: 14px; color: var(--text); margin-bottom: 10px; }
-    .finder-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { background: #fff; border: 1px solid var(--red-border); color: var(--red-deep); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
-
-    /* Services Grid */
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
-    .srv-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 18px;
-      padding: 26px; box-shadow: var(--shadow-sm);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .srv-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--red-border); }
-    .srv-icon {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: var(--red-soft); color: var(--red);
-      display: grid; place-items: center; font-weight: 800; font-size: 16px;
-      margin-bottom: 16px;
-    }
-    .srv-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-    .srv-card p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
-    .srv-link {
-      font-size: 13px; font-weight: 700; color: var(--red); text-decoration: none;
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      background: none; border: none; padding: 0; font-family: inherit;
-    }
-    .srv-link:hover { gap: 10px; }
-
-    /* FAQ Accordion */
-    .faq-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
-    .faq-item {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; transition: border-color 0.2s;
-    }
-    .faq-item.open { border-color: var(--red-border); }
-    .faq-q {
-      width: 100%; text-align: left; background: none; border: none;
-      padding: 18px 22px; font-family: inherit; font-size: 15px; font-weight: 700;
-      color: var(--text); cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .faq-q span { color: var(--red); font-size: 20px; transition: transform 0.25s; }
-    .faq-item.open .faq-q span { transform: rotate(45deg); }
-    .faq-a {
-      max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
-      padding: 0 22px; color: var(--muted); font-size: 14px;
-    }
-    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 18px; }
-
-    /* Contact Form */
-    .contact-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; }
-    .form-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 20px;
-      padding: 28px; box-shadow: var(--shadow-sm);
-    }
-    form { display: grid; gap: 16px; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-    input, select, textarea {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border); font: inherit; font-size: 14px;
-      background: var(--bg); transition: 0.2s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none; background: #fff; border-color: var(--red);
-      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
-    }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .preview {
-      display: none; background: var(--red-soft); border: 1px dashed var(--red-border);
-      border-radius: 12px; padding: 14px; font-size: 13px; white-space: pre-line;
-    }
-
-    .side-card {
-      background: linear-gradient(160deg, var(--red) 0%, var(--red-deep) 100%);
-      color: #fff; border-radius: 20px; padding: 28px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    /* Red Promo Banner ala screenshot 5 */
+    .red-cta-box {
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+      color: #fff; border-radius: 26px; padding: 36px 28px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;
       box-shadow: var(--shadow-red);
     }
-    .side-card h3 { font-size: 22px; font-weight: 800; line-height: 1.25; }
-    .side-card p { font-size: 14px; opacity: 0.9; }
-    .side-list { display: grid; gap: 12px; }
-    .side-item {
-      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px; padding: 12px 14px;
+    .perk-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .perk-pill {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
     }
-    .side-item small { display: block; font-size: 11px; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.05em; }
-    .side-item strong { font-size: 14.5px; }
+    .cta-stack { display: grid; gap: 10px; }
 
-    /* Floating WA */
+    /* Finder */
+    .finder-box { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 26px; box-shadow: var(--shadow-sm); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px; }
+    .tab-btn {
+      padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+    .finder-result {
+      display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 18px; align-items: center;
+      background: var(--red-soft); border: 1px solid var(--red-border); border-radius: 16px; padding: 20px;
+    }
+    .finder-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { background: #fff; border: 1px solid var(--red-border); color: var(--red-deep); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .srv-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .srv-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--red-soft); color: var(--red); display: grid; place-items: center; font-weight: 800; margin-bottom: 14px; }
+    .srv-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .srv-card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+    .srv-link { background: none; border: none; color: var(--red); font-weight: 700; font-size: 13px; cursor: pointer; text-align: left; font-family: inherit; }
+
+    /* FAQ */
+    .faq-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 18px 22px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
+    .faq-a { max-height: 0; overflow: hidden; transition: 0.3s ease; padding: 0 22px; color: var(--muted); font-size: 14px; }
+    .faq-item.open .faq-a { max-height: 220px; padding-bottom: 18px; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; }
+    .form-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow-sm); }
+    form { display: grid; gap: 14px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); font: inherit; font-size: 14px; background: var(--bg); }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .preview { display: none; background: var(--red-soft); border: 1px dashed var(--red-border); border-radius: 12px; padding: 14px; font-size: 13px; white-space: pre-line; }
+
+    .side-card {
+      background: linear-gradient(160deg, var(--red), var(--red-deep)); color: #fff;
+      border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .side-item { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    .side-item small { display: block; font-size: 11px; opacity: 0.85; text-transform: uppercase; }
+
     .wa-float {
       position: fixed; right: 20px; bottom: 20px; z-index: 60;
       background: #16a34a; color: #fff; text-decoration: none;
       padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 13.5px;
       box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
-      display: inline-flex; align-items: center; gap: 8px;
-      transition: transform 0.2s;
     }
-    .wa-float:hover { transform: translateY(-3px); }
-
-    /* Reveal animation */
-    .reveal { opacity: 0; transform: translateY(18px); transition: 0.55s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    footer {
-      border-top: 1px solid var(--border); background: #fff;
-      padding: 26px 0; text-align: center; font-size: 13px; color: var(--muted);
-    }
+    footer { border-top: 1px solid var(--border); background: #fff; padding: 24px 0; text-align: center; font-size: 13px; color: var(--muted); }
 
     @media (max-width: 860px) {
-      .hero-grid, .finder-result, .contact-grid, .row-2 { grid-template-columns: 1fr; }
+      .hero-grid, .showcase-grid, .red-cta-box, .finder-result, .contact-grid, .row-2 { grid-template-columns: 1fr; }
       .nav-links a:not(.btn) { display: none; }
     }
   </style>
@@ -320,67 +229,116 @@
         </div>
       </a>
       <nav class="nav-links">
-        <a href="#cek-kebutuhan">Cek Kebutuhan</a>
+        <a href="#visual">Visual</a>
+        <a href="#cek-kebutuhan">Kebutuhan</a>
         <a href="#layanan">Layanan</a>
-        <a href="#faq">FAQ</a>
-        <a href="#konsultasi" class="btn btn-primary">Konsultasi Gratis</a>
+        <a href="#konsultasi" class="btn btn-primary">Konsultasi</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero + Floating Laba/Rugi Card -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="pill"><span class="pill-dot"></span> Partner Pembukuan UMKM &amp; Bisnis Berkembang</div>
+          <div class="pill">Implementasi, Course &amp; Lisensi Accurate</div>
           <h1>Bisnis Lebih Mudah, <span>Laporan Lebih Akurat</span>.</h1>
           <p class="hero-desc">
-            Tinggalkan pencatatan manual yang rawan selisih. Kami bantu pengadaan lisensi resmi
-            <strong>Accurate</strong>, pelatihan tim, implementasi sistem, migrasi data, hingga support harian.
+            Dari pencatatan penjualan, stok multi-gudang, migrasi data, sampai pelatihan tim—semua didampingi supaya laporan keuangan siap dipakai ambil keputusan.
           </p>
           <div class="hero-cta">
-            <a href="#konsultasi" class="btn btn-primary">Minta Penawaran Sekarang</a>
-            <a href="#cek-kebutuhan" class="btn btn-outline">Simulasi Kebutuhan Usaha</a>
-          </div>
-          <div class="trust-strip">
-            <span><i class="check">✓</i> Konsultasi Ahli</span>
-            <span><i class="check">✓</i> Materi Lengkap &amp; Praktis</span>
-            <span><i class="check">✓</i> Pendampingan Profesional</span>
+            <a href="#konsultasi" class="btn btn-primary">Diskusi Kebutuhan</a>
+            <a href="#cek-kebutuhan" class="btn btn-outline">Cek Paket Usaha</a>
           </div>
         </div>
 
-        <!-- Visual Mockup -->
-        <div class="mockup-card reveal">
-          <div class="mockup-top">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <span class="mockup-tag">Simulasi Laporan Real-Time</span>
+        <div class="visual-stage">
+          <div class="photo-frame">
+            <img
+              src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80"
+              alt="Tim keuangan memantau laporan bisnis"
+            />
           </div>
-          <div class="stat-row">
-            <div class="stat-box">
-              <small>Akurasi Stok &amp; Saldo</small>
-              <strong>99.8%</strong>
-              <span class="up">▲ Rekonsiliasi Otomatis</span>
+          <div class="float-pnl">
+            <div class="pnl-head">
+              <span>Ringkasan Laba / Rugi (Simulasi)</span>
+              <span class="pnl-badge">Tersinkron</span>
             </div>
-            <div class="stat-box">
-              <small>Waktu Tutup Buku</small>
-              <strong>3x Lebih Cepat</strong>
-              <span class="up">▲ Tanpa Input Ulang</span>
-            </div>
+            <div class="pnl-row"><span>Pendapatan</span><strong>Rp 780.000.000</strong></div>
+            <div class="pnl-row"><span>HPP &amp; Beban</span><strong>Rp 335.000.000</strong></div>
+            <div class="pnl-row"><span>Estimasi Laba</span><strong class="profit">Rp 445.000.000</strong></div>
           </div>
-          <div class="bars">
-            <div class="bar-item">
-              <label><span>Kesiapan Tim (Course Accurate)</span><span>100%</span></label>
-              <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <div class="trust-banner">
+      <div class="container">
+        <p>Dirancang untuk UMKM, Ritel, Distributor, F&amp;B hingga Perusahaan Jasa</p>
+        <div class="logo-strip">
+          <span class="client-chip">RETAIL &amp; MINIMARKET</span>
+          <span class="client-chip">DISTRIBUTOR B2B</span>
+          <span class="client-chip">F&amp;B &amp; KATERING</span>
+          <span class="client-chip">KONTRAKTOR &amp; JASA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Showcase ala referensi -->
+    <section id="visual">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-eyebrow">Alur Kerja Nyata</span>
+          <h2>Pantau Penjualan, Stok &amp; Tim dalam Satu Pandangan</h2>
+          <p>Visualisasi alur pendampingan yang mudah dipahami owner maupun staf admin.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="showcase-media">
+              <img
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80"
+                alt="Operasional kasir dan penjualan"
+              />
+              <div class="overlay-tag">Invoice &amp; Stok Real-Time</div>
             </div>
-            <div class="bar-item">
-              <label><span>Kebersihan Migrasi Data Awal</span><span>95%</span></label>
-              <div class="bar-track"><div class="bar-fill" style="width: 95%"></div></div>
+            <div class="showcase-body">
+              <h3>Dari Penawaran Sampai Rekonsiliasi</h3>
+              <p>Rapikan alur order, surat jalan, piutang pelanggan, dan mutasi kas tanpa input ganda.</p>
             </div>
-            <div class="bar-item">
-              <label><span>Efisiensi Operasional Harian</span><span>90%</span></label>
-              <div class="bar-track"><div class="bar-fill" style="width: 90%"></div></div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-media">
+              <img
+                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=80"
+                alt="Sesi konsultasi dan pelatihan tim"
+              />
+              <div class="overlay-tag">Course &amp; Migrasi Terarah</div>
             </div>
+            <div class="showcase-body">
+              <h3>Tim Cepat Paham, Data Tidak Berantakan</h3>
+              <p>Pelatihan berbasis studi kasus usaha plus pengecekan saldo awal sebelum go-live.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Red Banner CTA -->
+        <div class="red-cta-box" style="margin-top: 28px;">
+          <div>
+            <div class="perk-pills">
+              <span class="perk-pill">✓ Audit Kebutuhan Awal</span>
+              <span class="perk-pill">✓ Materi Praktis</span>
+              <span class="perk-pill">✓ Pendampingan Lanjutan</span>
+            </div>
+            <h3 style="font-size: 26px; font-weight: 800; margin-bottom: 8px;">Mulai Rapikan Pembukuan Bareng AAS</h3>
+            <p style="opacity: 0.92; font-size: 14.5px;">Konsultasikan jumlah user, jenis usaha, dan kondisi data lama Anda sebelum menentukan paket.</p>
+          </div>
+          <div class="cta-stack">
+            <a href="#konsultasi" class="btn btn-white">Minta Penawaran</a>
+            <a href="https://wa.me/6282210325985?text=Halo%20AAS%20Agency%20Accurate%20Solution,%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer" class="btn btn-ghost-white">Chat WhatsApp</a>
           </div>
         </div>
       </div>
@@ -388,33 +346,30 @@
 
     <!-- Interactive Finder -->
     <section id="cek-kebutuhan">
-      <div class="container reveal">
+      <div class="container">
         <div class="sec-head">
           <span class="sec-eyebrow">Interaktif</span>
           <h2>Pilih Jenis Usaha Anda</h2>
-          <p>Klik kategori bisnis di bawah untuk melihat rekomendasi setup Accurate yang paling pas.</p>
+          <p>Klik kategori bisnis untuk menyesuaikan rekomendasi layanan.</p>
         </div>
-
         <div class="finder-box">
-          <div class="tabs" role="tablist">
+          <div class="tabs">
             <button class="tab-btn active" data-type="umkm">UMKM &amp; Ritel</button>
             <button class="tab-btn" data-type="dagang">Dagang &amp; Distributor</button>
             <button class="tab-btn" data-type="jasa">Perusahaan Jasa</button>
-            <button class="tab-btn" data-type="migrasi">Pindah dari Excel / Sistem Lama</button>
+            <button class="tab-btn" data-type="migrasi">Migrasi Excel / Lama</button>
           </div>
-
-          <div class="finder-result" id="finderResult">
+          <div class="finder-result">
             <div>
               <h3 id="resTitle">Paket Start Cepat untuk UMKM &amp; Ritel</h3>
-              <p id="resDesc">Cocok untuk usaha yang butuh pencatatan penjualan harian, kontrol stok sederhana, dan laporan laba rugi otomatis tanpa pusing istilah akuntansi rumit.</p>
+              <p id="resDesc">Cocok untuk pencatatan penjualan harian, kontrol stok sederhana, dan laporan laba rugi otomatis.</p>
               <div class="finder-chips" id="resChips">
                 <span class="chip">Lisensi Software Accurate</span>
-                <span class="chip">Course Dasar Admin &amp; Owner</span>
-                <span class="chip">Setup Awal Transaksi</span>
+                <span class="chip">Course Dasar Admin</span>
               </div>
             </div>
             <div style="text-align: right;">
-              <button type="button" id="applyRecBtn" class="btn btn-primary">Pilih Paket Ini →</button>
+              <button type="button" id="applyRecBtn" class="btn btn-primary">Pilih Paket →</button>
             </div>
           </div>
         </div>
@@ -423,307 +378,10 @@
 
     <!-- Services -->
     <section id="layanan">
-      <div class="container reveal">
+      <div class="container">
         <div class="sec-head">
           <span class="sec-eyebrow">Solusi Lengkap</span>
           <h2>Layanan Utama AAS</h2>
-          <p>Semua kebutuhan Accurate dari nol sampai mahir tersedia dalam satu pintu.</p>
         </div>
-
         <div class="services-grid">
-          <article class="srv-card">
-            <div>
-              <div class="srv-icon">01</div>
-              <h3>Penjualan Software Accurate</h3>
-              <p>Rekomendasi dan pengadaan lisensi resmi sesuai jumlah pengguna, cabang, dan kompleksitas transaksi Anda.</p>
-            </div>
-            <button class="srv-link" data-pick="Penjualan Software Accurate">Tanya Penawaran →</button>
-          </article>
-
-          <article class="srv-card">
-            <div>
-              <div class="srv-icon">02</div>
-              <h3>Course / Pelatihan Accurate</h3>
-              <p>Pelatihan terstruktur dengan studi kasus nyata agar owner dan staf keuangan cepat menguasai fitur inti.</p>
-            </div>
-            <button class="srv-link" data-pick="Pelatihan / Course Accurate">Jadwalkan Course →</button>
-          </article>
-
-          <article class="srv-card">
-            <div>
-              <div class="srv-icon">03</div>
-              <h3>Implementasi Software</h3>
-              <p>Setting COA, master barang, pajak, gudang, dan alur approval agar sesuai SOP operasional perusahaan.</p>
-            </div>
-            <button class="srv-link" data-pick="Implementasi Software">Konsultasi Setup →</button>
-          </article>
-
-          <article class="srv-card">
-            <div>
-              <div class="srv-icon">04</div>
-              <h3>Migrasi Data Perusahaan</h3>
-              <p>Pemindahan saldo awal, piutang, utang, dan kartu stok dari Excel atau software lama secara rapi dan terverifikasi.</p>
-            </div>
-            <button class="srv-link" data-pick="Migrasi Data Perusahaan">Cek Kesiapan Data →</button>
-          </article>
-
-          <article class="srv-card">
-            <div>
-              <div class="srv-icon">05</div>
-              <h3>Konsultasi &amp; Support</h3>
-              <p>Pendampingan troubleshooting harian, koreksi jurnal, hingga evaluasi laporan keuangan bulanan.</p>
-            </div>
-            <button class="srv-link" data-pick="Konsultasi & Support">Hubungi Support →</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq">
-      <div class="container reveal">
-        <div class="sec-head">
-          <span class="sec-eyebrow">FAQ</span>
-          <h2>Pertanyaan yang Sering Ditanyakan</h2>
-          <p>Jawaban singkat sebelum kita mulai diskusi kebutuhan bisnis Anda.</p>
-        </div>
-
-        <div class="faq-wrap">
-          <div class="faq-item open">
-            <button class="faq-q" type="button">Kenapa harga tidak dicantumkan langsung di website? <span>+</span></button>
-            <div class="faq-a">Karena kebutuhan tiap usaha berbeda—mulai dari jumlah user, modul yang dipakai, hingga kondisi data awal. Dengan diskusi singkat, penawaran yang Anda terima jauh lebih pas tanpa biaya fitur yang tidak terpakai.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button">Apakah tim yang belum punya latar belakang akuntansi bisa ikut course? <span>+</span></button>
-            <div class="faq-a">Sangat bisa. Materi pelatihan kami susun dengan bahasa praktis mengikuti alur transaksi harian (beli, jual, stok, kas/bank) sehingga mudah dipahami pemula sekalipun.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button">Berapa lama proses migrasi data &amp; implementasi? <span>+</span></button>
-            <div class="faq-a">Untuk UMKM dengan data rapi, setup awal bisa selesai dalam hitungan hari. Untuk perusahaan dagang/distributor dengan banyak SKU, jadwal disesuaikan setelah audit data awal.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button">Apakah ada pendampingan setelah sistem mulai dipakai? <span>+</span></button>
-            <div class="faq-a">Ya, tersedia layanan konsultasi dan support lanjutan agar tim Anda tidak bingung saat menghadapi transaksi baru atau tutup buku bulanan.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Form -->
-    <section id="konsultasi">
-      <div class="container reveal">
-        <div class="sec-head">
-          <span class="sec-eyebrow">Mulai Sekarang</span>
-          <h2>Formulir Konsultasi &amp; Penawaran</h2>
-          <p>Isi singkat di bawah ini, lalu kirim langsung via WhatsApp atau Email dalam satu klik.</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="form-card">
-            <form id="consultForm">
-              <div class="row-2">
-                <div>
-                  <label for="businessName">Nama Usaha / Perorangan</label>
-                  <input type="text" id="businessName" placeholder="Contoh: Toko Maju / Budi Santoso" required />
-                </div>
-                <div>
-                  <label for="contactName">Nama Anda</label>
-                  <input type="text" id="contactName" placeholder="Nama lengkap" required />
-                </div>
-              </div>
-
-              <div>
-                <label for="service">Kebutuhan Layanan</label>
-                <select id="service">
-                  <option value="Penjualan Software Accurate">Penjualan Software Accurate</option>
-                  <option value="Pelatihan / Course Accurate">Pelatihan / Course Accurate</option>
-                  <option value="Implementasi Software">Implementasi Software</option>
-                  <option value="Migrasi Data Perusahaan">Migrasi Data Perusahaan</option>
-                  <option value="Konsultasi & Support">Konsultasi &amp; Support</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="notes">Catatan / Kondisi Usaha Saat Ini</label>
-                <textarea id="notes" rows="4" placeholder="Misal: usaha dagang, 3 user, saat ini masih pakai Excel..."></textarea>
-              </div>
-
-              <div class="btn-group">
-                <button type="button" id="sendWa" class="btn btn-primary">Kirim ke WhatsApp</button>
-                <button type="button" id="sendEmail" class="btn btn-outline">Kirim ke Email</button>
-                <button type="button" id="copyMsg" class="btn btn-outline">Salin Teks</button>
-              </div>
-
-              <div id="previewBox" class="preview"></div>
-            </form>
-          </div>
-
-          <aside class="side-card">
-            <div>
-              <h3>Siap Rapikan Pembukuan Bisnis Anda?</h3>
-              <p style="margin-top: 8px;">Konsultasikan kebutuhan software, training, maupun migrasi data bersama tim AAS.</p>
-            </div>
-            <div class="side-list">
-              <div class="side-item">
-                <small>WhatsApp Resmi</small>
-                <strong>0822 1032 5985</strong>
-              </div>
-              <div class="side-item">
-                <small>Website</small>
-                <strong>www.aasagencysolution.com</strong>
-              </div>
-              <div class="side-item">
-                <small>Email</small>
-                <strong>agencyaccuratesolution@gmail.com</strong>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <a class="wa-float" href="https://wa.me/6282210325985?text=Halo%20AAS%20Agency%20Accurate%20Solution,%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer">
-    Chat WhatsApp
-  </a>
-
-  <footer>
-    <div class="container">
-      &copy; <span id="year"></span> <strong>AAS Agency Accurate Solution</strong> — Your Business Partner.
-    </div>
-  </footer>
-
-  <script>
-    const OWNER_WHATSAPP = "6282210325985";
-    const OWNER_EMAIL = "agencyaccuratesolution@gmail.com";
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Data Simulasi Interaktif
-    const presets = {
-      umkm: {
-        title: "Paket Start Cepat untuk UMKM & Ritel",
-        desc: "Cocok untuk usaha yang butuh pencatatan penjualan harian, kontrol stok sederhana, dan laporan laba rugi otomatis tanpa pusing istilah akuntansi rumit.",
-        chips: ["Lisensi Software Accurate", "Course Dasar Admin & Owner", "Setup Awal Transaksi"],
-        service: "Penjualan Software Accurate",
-        note: "Kategori usaha: UMKM & Ritel. Ingin konsultasi paket mulai dari awal."
-      },
-      dagang: {
-        title: "Solusi Multi-Gudang untuk Dagang & Distributor",
-        desc: "Dirancang untuk perputaran barang tinggi, manajemen piutang pelanggan, utang supplier, multi-harga, serta kontrol stok antar gudang secara akurat.",
-        chips: ["Implementasi Software", "Setup Multi-Gudang & Harga", "Pelatihan Tim Operasional"],
-        service: "Implementasi Software",
-        note: "Kategori usaha: Dagang & Distributor. Butuh pengaturan stok dan alur transaksi."
-      },
-      jasa: {
-        title: "Pembukuan Proyek & Tagihan untuk Perusahaan Jasa",
-        desc: "Memudahkan pencatatan invoice bertahap, biaya operasional per proyek, hingga laporan profitabilitas tiap klien secara real-time.",
-        chips: ["Setup COA Jasa", "Course Keuangan & Invoice", "Konsultasi & Support"],
-        service: "Pelatihan / Course Accurate",
-        note: "Kategori usaha: Perusahaan Jasa. Ingin merapikan invoicing dan laporan laba rugi."
-      },
-      migrasi: {
-        title: "Pindah Rapi dari Excel atau Software Lama",
-        desc: "Kami bantu bersihkan data lama, susun saldo awal neraca, daftar barang, dan piutang/utang agar siap pakai di Accurate tanpa selisih.",
-        chips: ["Audit & Pembersihan Data", "Migrasi Saldo Awal & Master", "Verifikasi Bersama Tim"],
-        service: "Migrasi Data Perusahaan",
-        note: "Ingin migrasi data pembukuan dari Excel / sistem lama ke Accurate."
-      }
-    };
-
-    let currentPreset = presets.umkm;
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const data = presets[btn.dataset.type];
-        currentPreset = data;
-        document.getElementById("resTitle").textContent = data.title;
-        document.getElementById("resDesc").textContent = data.desc;
-        document.getElementById("resChips").innerHTML = data.chips.map(c => `<span class="chip">${c}</span>`).join("");
-      });
-    });
-
-    function selectAndScroll(serviceName, noteText = "") {
-      document.getElementById("service").value = serviceName;
-      if (noteText) document.getElementById("notes").value = noteText;
-      document.getElementById("konsultasi").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("businessName").focus();
-    }
-
-    document.getElementById("applyRecBtn").addEventListener("click", () => {
-      selectAndScroll(currentPreset.service, currentPreset.note);
-    });
-
-    document.querySelectorAll(".srv-link").forEach(btn => {
-      btn.addEventListener("click", () => selectAndScroll(btn.dataset.pick));
-    });
-
-    // FAQ Accordion
-    document.querySelectorAll(".faq-q").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const item = btn.parentElement;
-        item.classList.toggle("open");
-      });
-    });
-
-    // Form Handling
-    function buildPayload() {
-      const form = document.getElementById("consultForm");
-      const businessName = document.getElementById("businessName").value.trim();
-      const contactName = document.getElementById("contactName").value.trim();
-      const service = document.getElementById("service").value;
-      const notes = document.getElementById("notes").value.trim() || "-";
-
-      if (!businessName || !contactName) {
-        form.reportValidity();
-        return null;
-      }
-
-      const message = [
-        "Halo AAS Agency Accurate Solution, saya ingin konsultasi:",
-        `Nama Usaha / Perorangan: ${businessName}`,
-        `Nama Kontak: ${contactName}`,
-        `Layanan: ${service}`,
-        `Catatan: ${notes}`
-      ].join("\n");
-
-      const preview = document.getElementById("previewBox");
-      preview.textContent = message;
-      preview.style.display = "block";
-      return { businessName, service, message };
-    }
-
-    document.getElementById("sendWa").addEventListener("click", () => {
-      const payload = buildPayload();
-      if (!payload) return;
-      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(payload.message)}`, "_blank", "noopener,noreferrer");
-    });
-
-    document.getElementById("sendEmail").addEventListener("click", () => {
-      const payload = buildPayload();
-      if (!payload) return;
-      const subject = `Konsultasi Accurate - ${payload.businessName} (${payload.service})`;
-      window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(payload.message)}`;
-    });
-
-    document.getElementById("copyMsg").addEventListener("click", async () => {
-      const payload = buildPayload();
-      if (!payload) return;
-      await navigator.clipboard.writeText(payload.message);
-      const btn = document.getElementById("copyMsg");
-      btn.textContent = "Tersalin ✓";
-      setTimeout(() => (btn.textContent = "Salin Teks"), 2000);
-    });
-
-    // Scroll Reveal
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-  </script>
-</body>
-</html>
-
+          <article class="srv-card"><div><div class="srv-icon">01</div><h3>Penjualan Software Accurate</h3><p>Pengadaan lisensi resmi sesuai jumlah user dan kebutuhan modul.</p></div><button class="srv-link" data-pick="Penjualan Software Accurate">Tanya Penawaran 
