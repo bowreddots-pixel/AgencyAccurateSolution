@@ -91,7 +91,7 @@
       border-radius: 22px; overflow: hidden; border: 1px solid var(--border);
       background: #fff; box-shadow: var(--shadow-md); aspect-ratio: 4 / 3;
     }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 
     .float-pnl {
       position: relative; margin: -56px auto 0; width: min(94%, 420px);
@@ -104,7 +104,7 @@
     .pnl-row span { color: var(--muted); }
     .pnl-row strong.profit { color: var(--red-deep); font-size: 14px; }
 
-    /* Trust Strip ala referensi */
+    /* Trust Strip */
     .trust-banner {
       background: rgba(255,255,255,0.92); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
       padding: 28px 0; text-align: center;
@@ -116,7 +116,7 @@
       padding: 10px 18px; font-weight: 800; font-size: 13px; color: var(--muted); letter-spacing: 0.03em;
     }
 
-    /* Visual Editorial Showcase (2 kartu ala screenshot 2 & 4) */
+    /* Visual Editorial Showcase */
     section { padding: 68px 0; }
     .sec-head { text-align: center; max-width: 640px; margin: 0 auto 38px; }
     .sec-eyebrow { font-size: 12px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
@@ -129,7 +129,7 @@
       overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
     }
     .showcase-media { position: relative; aspect-ratio: 16 / 10; background: var(--red-soft); overflow: hidden; }
-    .showcase-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .showcase-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
     .overlay-tag {
       position: absolute; left: 14px; bottom: 14px;
       background: rgba(255,255,255,0.95); border: 1px solid var(--border);
@@ -139,7 +139,7 @@
     .showcase-body h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
     .showcase-body p { font-size: 14px; color: var(--muted); }
 
-    /* Red Promo Banner ala screenshot 5 */
+    /* Red Promo Banner */
     .red-cta-box {
       background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
       color: #fff; border-radius: 26px; padding: 36px 28px;
@@ -256,8 +256,9 @@
         <div class="visual-stage">
           <div class="photo-frame">
             <img
-              src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80"
-              alt="Tim keuangan memantau laporan bisnis"
+              src="./hero-id.jpg"
+              data-fallback="hero"
+              alt="Konsultan keuangan Indonesia mendampingi pemilik usaha"
             />
           </div>
           <div class="float-pnl">
@@ -286,7 +287,7 @@
       </div>
     </div>
 
-    <!-- Visual Showcase ala referensi -->
+    <!-- Visual Showcase -->
     <section id="visual">
       <div class="container">
         <div class="sec-head">
@@ -299,8 +300,9 @@
           <article class="showcase-card">
             <div class="showcase-media">
               <img
-                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80"
-                alt="Operasional kasir dan penjualan"
+                src="./kasir-id.jpg"
+                data-fallback="kasir"
+                alt="Pelaku usaha Indonesia memantau kasir dan stok"
               />
               <div class="overlay-tag">Invoice &amp; Stok Real-Time</div>
             </div>
@@ -313,8 +315,9 @@
           <article class="showcase-card">
             <div class="showcase-media">
               <img
-                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=80"
-                alt="Sesi konsultasi dan pelatihan tim"
+                src="./training-id.jpg"
+                data-fallback="training"
+                alt="Sesi pelatihan pembukuan tim Indonesia"
               />
               <div class="overlay-tag">Course &amp; Migrasi Terarah</div>
             </div>
@@ -384,4 +387,5 @@
           <h2>Layanan Utama AAS</h2>
         </div>
         <div class="services-grid">
-          <article class="srv-card"><div><div class="srv-icon">01</div><h3>Penjualan Software Accurate</h3><p>Pengadaan lisensi resmi sesuai jumlah user dan kebutuhan modul.</p></div><button class="srv-link" data-pick="Penjualan Software Accurate">Tanya Penawaran 
+          <article class="srv-card"><div><div class="srv-icon">01</div><h3>Penjualan Software Accurate</h3><p>Pengadaan lisensi resmi sesuai jumlah user dan kebutuhan modul.</p></div><button class="srv-link" data-pick="Penjualan Software Accurate">Tanya Penawaran →</button></article>
+          <article class="srv-card"><div><div class="srv-icon">02</div><h3
