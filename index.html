@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AAS Agency Accurate Solution: lisensi, implementasi, pelatihan, dan migrasi data Accurate untuk UMKM, ritel, distributor, F&amp;B, dan perusahaan jasa." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AAS — Agency Accurate Solution" />
+  <meta property="og:description" content="Lisensi, implementasi, pelatihan, dan migrasi data Accurate untuk bisnis Anda." />
+  <meta property="og:url" content="https://bowreddots-pixel.github.io/AgencyAccurateSolution/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dc2626'/%3E%3Ctext x='16' y='21' font-size='12' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EAAS%3C/text%3E%3C/svg%3E" />
   <title>AAS — Agency Accurate Solution | Your Business Partner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,14 +44,13 @@
 
     .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
 
-    /* Navbar */
     header {
       position: sticky; top: 0; z-index: 50;
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
     .brand-logo {
       width: 40px; height: 40px; border-radius: 12px;
@@ -73,7 +78,6 @@
     .btn-white { background: #fff; color: var(--red-deep); font-weight: 800; }
     .btn-ghost-white { background: transparent; color: #fff; border-color: rgba(255,255,255,0.55); }
 
-    /* Hero + Floating PnL Card */
     .hero { padding: 64px 0 48px; }
     .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
     .pill {
@@ -104,7 +108,6 @@
     .pnl-row span { color: var(--muted); }
     .pnl-row strong.profit { color: var(--red-deep); font-size: 14px; }
 
-    /* Trust Strip ala referensi */
     .trust-banner {
       background: rgba(255,255,255,0.92); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
       padding: 28px 0; text-align: center;
@@ -116,7 +119,6 @@
       padding: 10px 18px; font-weight: 800; font-size: 13px; color: var(--muted); letter-spacing: 0.03em;
     }
 
-    /* Visual Editorial Showcase (2 kartu ala screenshot 2 & 4) */
     section { padding: 68px 0; }
     .sec-head { text-align: center; max-width: 640px; margin: 0 auto 38px; }
     .sec-eyebrow { font-size: 12px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
@@ -139,7 +141,6 @@
     .showcase-body h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
     .showcase-body p { font-size: 14px; color: var(--muted); }
 
-    /* Red Promo Banner ala screenshot 5 */
     .red-cta-box {
       background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
       color: #fff; border-radius: 26px; padding: 36px 28px;
@@ -153,7 +154,6 @@
     }
     .cta-stack { display: grid; gap: 10px; }
 
-    /* Finder */
     .finder-box { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 26px; box-shadow: var(--shadow-sm); }
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px; }
     .tab-btn {
@@ -168,7 +168,6 @@
     .finder-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .chip { background: #fff; border: 1px solid var(--red-border); color: var(--red-deep); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
 
-    /* Services */
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .srv-card {
       background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px;
@@ -179,14 +178,12 @@
     .srv-card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
     .srv-link { background: none; border: none; color: var(--red); font-weight: 700; font-size: 13px; cursor: pointer; text-align: left; font-family: inherit; }
 
-    /* FAQ */
     .faq-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
     .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 18px 22px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
     .faq-a { max-height: 0; overflow: hidden; transition: 0.3s ease; padding: 0 22px; color: var(--muted); font-size: 14px; }
     .faq-item.open .faq-a { max-height: 220px; padding-bottom: 18px; }
 
-    /* Contact */
     .contact-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; }
     .form-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow-sm); }
     form { display: grid; gap: 14px; }
@@ -211,9 +208,65 @@
     }
     footer { border-top: 1px solid var(--border); background: #fff; padding: 24px 0; text-align: center; font-size: 13px; color: var(--muted); }
 
+
+    section[id] { scroll-margin-top: 76px; }
+    .brand-logo { flex-shrink: 0; }
+    .contact-grid > *, .hero-grid > *, .split > * { min-width: 0; }
+    .side-item strong { overflow-wrap: anywhere; }
+    .faq-item.open .faq-q span { transform: rotate(45deg); }
+    .faq-q span { transition: 0.2s; }
+    .menu-btn { display: none; background: none; border: 1px solid var(--border); border-radius: 10px; width: 40px; height: 40px; font-size: 20px; cursor: pointer; color: var(--text); }
+
+    .photo { position: relative; overflow: hidden; border-radius: 22px; background: linear-gradient(160deg, #fff1f2, #fecaca); }
+    .photo::before { content: attr(data-label); position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; font-size: 13px; font-weight: 700; color: var(--red-deep); }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ratio-43 { aspect-ratio: 4 / 3; }
+    .card-float { position: relative; z-index: 2; background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-md); width: min(94%, 420px); margin: -64px auto 0; font-size: 12.5px; }
+    .pl { display: flex; gap: 14px; align-items: center; }
+    .donut { width: 92px; height: 92px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#f59e0b 0 55.8%, #dc2626 0 70.2%, #16a34a 0); position: relative; }
+    .donut::after { content: ""; position: absolute; inset: 13px; background: #fff; border-radius: 50%; }
+    .donut b { position: relative; z-index: 1; font-size: 15px; color: #15803d; }
+    .pl-rows { flex: 1; min-width: 0; }
+    .pl-rows div { display: flex; justify-content: space-between; gap: 6px; }
+    .pl-rows strong { white-space: nowrap; }
+    @media (max-width: 420px) { .donut { width: 68px; height: 68px; } .donut::after { inset: 10px; } .pl { gap: 8px; } .card-float { width: 96%; padding: 12px 10px; font-size: 11.5px; } }
+    .pl-rows span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--dot, transparent); }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 56px; }
+    .split h3 { font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+    .feature { display: flex; gap: 12px; margin-bottom: 16px; font-size: 14px; color: var(--muted); }
+    .feature i { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--red-soft); display: grid; place-items: center; font-style: normal; }
+    .feature strong { display: block; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 6px 2px; border-top: 1px dashed var(--border); }
+    td:last-child, th:last-child { text-align: right; }
+    .chart { width: 100%; display: block; margin-top: 8px; }
+
+    .cta-photo { position: relative; }
+    .badge { position: absolute; background: rgba(255,255,255,0.95); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; box-shadow: var(--shadow-md); }
+    .badge::before { content: "✓ "; color: #16a34a; }
+
+    .hero { position: relative; overflow: hidden; background: linear-gradient(#fff5f6, #fff); }
+    .hero .container { position: relative; }
+    .hero-grid-bg { position: absolute; left: -50%; right: -50%; bottom: 0; height: 75%; transform: perspective(500px) rotateX(55deg); transform-origin: bottom; background-image: linear-gradient(to right, rgba(220,38,38,0.09) 1px, transparent 1px), linear-gradient(to bottom, rgba(220,38,38,0.09) 1px, transparent 1px); background-size: 56px 56px; }
+    .hero .photo { aspect-ratio: 1; }
+    .hero .card-float { margin-left: -12px; }
+    .hub { background: #fff1f4; }
+    .hub-map { position: relative; max-width: 620px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px 90px; }
+    .hub-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .node { position: relative; background: #fff; border-radius: 18px; padding: 18px 12px; text-align: center; box-shadow: var(--shadow-md); font-size: 13px; font-weight: 800; }
+    .node i { display: block; font-style: normal; font-size: 34px; }
+    .core { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--red), var(--red-deep)); color: #fff; font-weight: 800; font-size: 22px; box-shadow: 0 0 0 10px #fecaca; z-index: 2; }
+
     @media (max-width: 860px) {
+      .hero .btn { width: 100%; padding: 16px; }
+      .hero .card-float { margin-left: 0; }
       .hero-grid, .showcase-grid, .red-cta-box, .finder-result, .contact-grid, .row-2 { grid-template-columns: 1fr; }
-      .nav-links a:not(.btn) { display: none; }
+      .split { grid-template-columns: 1fr; }
+      .menu-btn { display: block; flex-shrink: 0; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; background: #fff; padding: 16px 22px; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .brand-title { font-size: 13.5px; }
     }
   </style>
 </head>
@@ -228,18 +281,20 @@
           <span class="brand-sub">Your Business Partner</span>
         </div>
       </a>
+      <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
       <nav class="nav-links">
-        <a href="#visual">Visual</a>
+        <a href="#alur">Alur Kerja</a>
         <a href="#cek-kebutuhan">Kebutuhan</a>
         <a href="#layanan">Layanan</a>
+        <a href="#faq">FAQ</a>
         <a href="#konsultasi" class="btn btn-primary">Konsultasi</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero + Floating Laba/Rugi Card -->
     <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div>
           <div class="pill">Implementasi, Course &amp; Lisensi Accurate</div>
@@ -249,31 +304,29 @@
           </p>
           <div class="hero-cta">
             <a href="#konsultasi" class="btn btn-primary">Diskusi Kebutuhan</a>
-            <a href="#cek-kebutuhan" class="btn btn-outline">Cek Paket Usaha</a>
+            <a href="#cek-kebutuhan" class="btn btn-outline">Cek Kebutuhan Usaha</a>
           </div>
         </div>
 
         <div class="visual-stage">
-          <div class="photo-frame">
-            <img
-              src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80"
-              alt="Tim keuangan memantau laporan bisnis"
-            />
+          <div class="photo ratio-43" data-label="Pemilik usaha">
+            <img src="https://images.pexels.com/photos/37583562/pexels-photo-37583562.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" style="object-position:50% 25%" alt="Pemilik usaha memantau laporan di laptop" onerror="this.remove()" />
           </div>
-          <div class="float-pnl">
-            <div class="pnl-head">
-              <span>Ringkasan Laba / Rugi (Simulasi)</span>
-              <span class="pnl-badge">Tersinkron</span>
+          <div class="card-float">
+            <div class="pnl-head"><span>Laba / Rugi Bulan Ini</span><span class="pnl-badge">Simulasi</span></div>
+            <div class="pl">
+              <div class="donut" role="img" aria-label="Margin laba 30 persen"><b>30%</b></div>
+              <div class="pl-rows">
+                <div><span>Pendapatan</span><strong>Rp 520.000.000</strong></div>
+                <div><span style="--dot:#f59e0b">HPP</span><strong>Rp 290.000.000</strong></div>
+                <div><span style="--dot:#dc2626">Beban</span><strong>Rp 75.000.000</strong></div>
+                <div><span style="--dot:#16a34a">Laba</span><strong style="color:#15803d">Rp 155.000.000</strong></div>
+              </div>
             </div>
-            <div class="pnl-row"><span>Pendapatan</span><strong>Rp 780.000.000</strong></div>
-            <div class="pnl-row"><span>HPP &amp; Beban</span><strong>Rp 335.000.000</strong></div>
-            <div class="pnl-row"><span>Estimasi Laba</span><strong class="profit">Rp 445.000.000</strong></div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Trust Strip -->
     <div class="trust-banner">
       <div class="container">
         <p>Dirancang untuk UMKM, Ritel, Distributor, F&amp;B hingga Perusahaan Jasa</p>
@@ -285,70 +338,103 @@
         </div>
       </div>
     </div>
-
-    <!-- Visual Showcase ala referensi -->
-    <section id="visual">
+    <section class="hub">
       <div class="container">
         <div class="sec-head">
-          <span class="sec-eyebrow">Alur Kerja Nyata</span>
-          <h2>Pantau Penjualan, Stok &amp; Tim dalam Satu Pandangan</h2>
-          <p>Visualisasi alur pendampingan yang mudah dipahami owner maupun staf admin.</p>
+          <span class="sec-eyebrow">Satu Sistem Terintegrasi</span>
+          <h2>Semua Kebutuhan Bisnis Saling Terhubung</h2>
+          <p>Penjualan, stok, keuangan, dan laporan dalam satu alur bersama Accurate.</p>
         </div>
-
-        <div class="showcase-grid">
-          <article class="showcase-card">
-            <div class="showcase-media">
-              <img
-                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80"
-                alt="Operasional kasir dan penjualan"
-              />
-              <div class="overlay-tag">Invoice &amp; Stok Real-Time</div>
-            </div>
-            <div class="showcase-body">
-              <h3>Dari Penawaran Sampai Rekonsiliasi</h3>
-              <p>Rapikan alur order, surat jalan, piutang pelanggan, dan mutasi kas tanpa input ganda.</p>
-            </div>
-          </article>
-
-          <article class="showcase-card">
-            <div class="showcase-media">
-              <img
-                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=80"
-                alt="Sesi konsultasi dan pelatihan tim"
-              />
-              <div class="overlay-tag">Course &amp; Migrasi Terarah</div>
-            </div>
-            <div class="showcase-body">
-              <h3>Tim Cepat Paham, Data Tidak Berantakan</h3>
-              <p>Pelatihan berbasis studi kasus usaha plus pengecekan saldo awal sebelum go-live.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Red Banner CTA -->
-        <div class="red-cta-box" style="margin-top: 28px;">
-          <div>
-            <div class="perk-pills">
-              <span class="perk-pill">✓ Audit Kebutuhan Awal</span>
-              <span class="perk-pill">✓ Materi Praktis</span>
-              <span class="perk-pill">✓ Pendampingan Lanjutan</span>
-            </div>
-            <h3 style="font-size: 26px; font-weight: 800; margin-bottom: 8px;">Mulai Rapikan Pembukuan Bareng AAS</h3>
-            <p style="opacity: 0.92; font-size: 14.5px;">Konsultasikan jumlah user, jenis usaha, dan kondisi data lama Anda sebelum menentukan paket.</p>
-          </div>
-          <div class="cta-stack">
-            <a href="#konsultasi" class="btn btn-white">Minta Penawaran</a>
-            <a href="https://wa.me/6282210325985?text=Halo%20AAS%20Agency%20Accurate%20Solution,%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer" class="btn btn-ghost-white">Chat WhatsApp</a>
-          </div>
+        <div class="hub-map">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 20L50 50L80 20M20 80L50 50L80 80" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></svg>
+          <div class="node"><i>🧾</i>Penjualan</div>
+          <div class="node"><i>📦</i>Stok &amp; Gudang</div>
+          <div class="node"><i>💰</i>Kas &amp; Bank</div>
+          <div class="node"><i>📊</i>Laporan Keuangan</div>
+          <div class="core">AAS</div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Finder -->
+    <section id="alur">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-eyebrow">Alur Kerja</span>
+          <h2>Pantau Penjualan, Stok &amp; Keuangan dalam Satu Pandangan</h2>
+          <p>Mudah dipahami pemilik usaha maupun staf admin.</p>
+        </div>
+
+        <div class="split">
+          <div>
+            <div class="photo ratio-43" data-label="Tim admin">
+              <img src="https://images.pexels.com/photos/7868967/pexels-photo-7868967.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" style="object-position:50% 45%" alt="Staf admin mencatat transaksi" onerror="this.remove()" />
+            </div>
+            <div class="card-float">
+              <div class="pnl-head"><span>Performa Penjual</span><span class="pnl-badge">Simulasi</span></div>
+              <table>
+                <tr><th>Penjual</th><th>Penjualan</th><th>Target</th></tr>
+                <tr><td>Penjual A</td><td>Rp 62.500.000</td><td>83%</td></tr>
+                <tr><td>Penjual B</td><td>Rp 54.000.000</td><td>72%</td></tr>
+                <tr><td>Penjual C</td><td>Rp 41.250.000</td><td>55%</td></tr>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Dari Penawaran Sampai Rekonsiliasi</h3>
+            <div class="feature"><i>🧾</i><div><strong>Penjualan</strong>Penawaran, invoice, surat jalan, dan piutang pelanggan dalam satu alur.</div></div>
+            <div class="feature"><i>📦</i><div><strong>Stok</strong>Pantau persediaan per gudang tanpa input ganda.</div></div>
+            <div class="feature"><i>💰</i><div><strong>Keuangan</strong>Mutasi kas, rekonsiliasi, dan laporan laba rugi.</div></div>
+          </div>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3>Tim Cepat Paham, Data Tetap Rapi</h3>
+            <p style="color:var(--muted);margin-bottom:18px;">Pelatihan berbasis studi kasus usaha, plus pengecekan saldo awal sebelum go-live.</p>
+            <a href="#konsultasi" class="btn btn-outline">Diskusi Kebutuhan</a>
+          </div>
+          <div>
+            <div class="photo ratio-43" data-label="Usaha kafe">
+              <img src="https://images.pexels.com/photos/12859330/pexels-photo-12859330.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" style="object-position:50% 50%" alt="Kasir melayani transaksi di toko" onerror="this.remove()" />
+            </div>
+            <div class="card-float">
+              <div class="pnl-head"><span>Penjualan Bulanan (juta Rp)</span><span class="pnl-badge">Simulasi</span></div>
+              <svg class="chart" viewBox="0 0 300 100" role="img" aria-label="Contoh penjualan naik dari 310 juta di Juli ke 520 juta di Desember">
+                <polyline fill="none" stroke="#dc2626" stroke-width="3" points="20,70 72,60 124,62 176,48 228,40 280,22"/>
+                <g fill="#dc2626"><circle cx="20" cy="70" r="4"/><circle cx="72" cy="60" r="4"/><circle cx="124" cy="62" r="4"/><circle cx="176" cy="48" r="4"/><circle cx="228" cy="40" r="4"/><circle cx="280" cy="22" r="4"/></g>
+                <g font-size="10" text-anchor="middle" fill="#0f172a"><text x="20" y="60">310</text><text x="72" y="50">360</text><text x="124" y="52">350</text><text x="176" y="38">420</text><text x="228" y="30">460</text><text x="280" y="12">520</text></g>
+                <g font-size="10" text-anchor="middle" fill="#475569"><text x="20" y="96">Jul</text><text x="72" y="96">Agu</text><text x="124" y="96">Sep</text><text x="176" y="96">Okt</text><text x="228" y="96">Nov</text><text x="280" y="96">Des</text></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="red-cta-box">
+          <div>
+            <h3 style="font-size: 26px; font-weight: 800; margin-bottom: 8px;">Mulai Rapikan Pembukuan Bareng AAS</h3>
+            <p style="opacity: 0.92; font-size: 14.5px;">Konsultasikan jumlah user, jenis usaha, dan kondisi data lama Anda sebelum menentukan paket.</p>
+          </div>
+          <div>
+            <div class="cta-photo" style="margin-bottom:14px;">
+              <div class="photo ratio-43" data-label="Konsultasi">
+                <img src="https://images.pexels.com/photos/37583497/pexels-photo-37583497.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" style="object-position:50% 30%" alt="Konsultan mendampingi klien" onerror="this.remove()" />
+              </div>
+              <span class="badge" style="top:12px;right:10px;">Audit Kebutuhan Awal</span>
+              <span class="badge" style="top:46%;left:10px;">Materi Praktis</span>
+              <span class="badge" style="bottom:12px;right:10px;">Pendampingan Lanjutan</span>
+            </div>
+            <div class="cta-stack">
+              <a href="#konsultasi" class="btn btn-white">Minta Penawaran</a>
+              <a href="https://wa.me/6282210325985?text=Halo%20AAS%20Agency%20Accurate%20Solution,%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer" class="btn btn-ghost-white">Chat WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="cek-kebutuhan">
       <div class="container">
         <div class="sec-head">
-          <span class="sec-eyebrow">Interaktif</span>
+          <span class="sec-eyebrow">Rekomendasi</span>
           <h2>Pilih Jenis Usaha Anda</h2>
           <p>Klik kategori bisnis untuk menyesuaikan rekomendasi layanan.</p>
         </div>
@@ -361,7 +447,7 @@
           </div>
           <div class="finder-result">
             <div>
-              <h3 id="resTitle">Paket Start Cepat untuk UMKM &amp; Ritel</h3>
+              <h3 id="resTitle">Start Cepat untuk UMKM &amp; Ritel</h3>
               <p id="resDesc">Cocok untuk pencatatan penjualan harian, kontrol stok sederhana, dan laporan laba rugi otomatis.</p>
               <div class="finder-chips" id="resChips">
                 <span class="chip">Lisensi Software Accurate</span>
@@ -369,14 +455,12 @@
               </div>
             </div>
             <div style="text-align: right;">
-              <button type="button" id="applyRecBtn" class="btn btn-primary">Pilih Paket →</button>
+              <button type="button" id="applyRecBtn" class="btn btn-primary">Pilih Solusi Ini →</button>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Services -->
     <section id="layanan">
       <div class="container">
         <div class="sec-head">
@@ -392,8 +476,6 @@
         </div>
       </div>
     </section>
-
-    <!-- FAQ -->
     <section id="faq">
       <div class="container">
         <div class="sec-head"><span class="sec-eyebrow">FAQ</span><h2>Pertanyaan Umum</h2></div>
@@ -403,8 +485,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Contact -->
     <section id="konsultasi">
       <div class="container">
         <div class="sec-head"><span class="sec-eyebrow">Mulai Sekarang</span><h2>Formulir Konsultasi</h2></div>
@@ -458,13 +538,19 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     const presets = {
-      umkm: { title: "Paket Start Cepat untuk UMKM & Ritel", desc: "Cocok untuk pencatatan penjualan harian, kontrol stok sederhana, dan laporan laba rugi otomatis.", chips: ["Lisensi Software Accurate", "Course Dasar Admin"], service: "Penjualan Software Accurate", note: "Kategori: UMKM & Ritel." },
+      umkm: { title: "Start Cepat untuk UMKM & Ritel", desc: "Cocok untuk pencatatan penjualan harian, kontrol stok sederhana, dan laporan laba rugi otomatis.", chips: ["Lisensi Software Accurate", "Course Dasar Admin"], service: "Penjualan Software Accurate", note: "Kategori: UMKM & Ritel." },
       dagang: { title: "Solusi Multi-Gudang untuk Dagang & Distributor", desc: "Fokus ke multi-harga, piutang/utang, dan stok antar cabang.", chips: ["Implementasi Software", "Setup Multi-Gudang"], service: "Implementasi Software", note: "Kategori: Dagang & Distributor." },
       jasa: { title: "Pembukuan Proyek untuk Perusahaan Jasa", desc: "Rapikan invoice bertahap, biaya proyek, dan profitabilitas klien.", chips: ["Setup COA Jasa", "Course Keuangan"], service: "Pelatihan / Course Accurate", note: "Kategori: Perusahaan Jasa." },
       migrasi: { title: "Pindah Rapi dari Excel / Sistem Lama", desc: "Audit data awal, saldo neraca, dan kartu stok sebelum go-live.", chips: ["Audit Data", "Migrasi Saldo Awal"], service: "Migrasi Data Perusahaan", note: "Kebutuhan: Migrasi data lama." }
     };
 
     let currentPreset = presets.umkm;
+    let autoNote = "";
+    const menuBtn = document.querySelector(".menu-btn");
+    const navLinks = document.querySelector(".nav-links");
+    function setMenu(open) { navLinks.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); }
+    menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -478,7 +564,8 @@
 
     function goForm(service, note = "") {
       document.getElementById("service").value = service;
-      if (note) document.getElementById("notes").value = note;
+      const notes = document.getElementById("notes");
+      if (!notes.value.trim() || notes.value === autoNote) { notes.value = note; autoNote = note; }
       document.getElementById("konsultasi").scrollIntoView({ behavior: "smooth" });
     }
     document.getElementById("applyRecBtn").addEventListener("click", () => goForm(currentPreset.service, currentPreset.note));
